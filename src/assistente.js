@@ -73,9 +73,15 @@
       let desc;
       if (ctx.ignoradas.includes(nome)) desc = "identificador (ignorada nas análises)";
       else if (c.tipo === "data") {
-        const v = Array.from(c.v).filter((x) => !Number.isNaN(x)),
-          f = (ms) => new Date(ms).toISOString().slice(0, 10).split("-").reverse().join("/");
-        desc = `data, de ${f(Math.min(...v))} a ${f(Math.max(...v))}`;
+        // Laço em vez de Math.min(...v): com mais de ~120 mil linhas, espalhar a coluna estoura a pilha (issue #2).
+        let menor = Infinity,
+          maior = -Infinity;
+        for (const x of c.v) {
+          if (x < menor) menor = x;
+          if (x > maior) maior = x;
+        }
+        const f = (ms) => new Date(ms).toISOString().slice(0, 10).split("-").reverse().join("/");
+        desc = Number.isFinite(menor) ? `data, de ${f(menor)} a ${f(maior)}` : "data, sem valores";
       } else if (c.tipo === "numero") {
         const v = Array.from(c.v)
           .filter((x) => !Number.isNaN(x))

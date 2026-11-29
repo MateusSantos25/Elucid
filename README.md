@@ -75,7 +75,6 @@ A cada envio, o GitHub Actions confere se o `elucid.html` está atualizado e rod
 
 O que ainda não está bom, com franqueza:
 
-- **Erro com bases grandes.** Com mais de 120 mil linhas e uma coluna de data, o assistente falha ao montar o resumo das colunas. As análises prontas continuam funcionando. Acompanhe na [issue #2](https://github.com/MateusSantos25/Elucid/issues/2).
 - **Tudo fica na memória do navegador.** O limite é de 150 MB por arquivo, mas bases grandes podem deixar o navegador lento ou travar, conforme a memória do computador.
 - **A chave fica no navegador.** No uso pessoal, a chave do Gemini é salva no `localStorage` (ou no `segredos.js`) e a conversa vai direto do navegador para o Google. Para uma equipe, o modo servidor da Netlify é o caminho seguro.
 - **O servidor da Netlify não foi testado de verdade.** A função foi testada só com simulações, sem um deploy real.
