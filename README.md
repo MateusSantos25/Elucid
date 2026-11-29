@@ -82,7 +82,6 @@ O que ainda não está bom, com franqueza:
 - **O resumo enviado à IA inclui alguns valores.** As linhas nunca saem do navegador, mas colunas de texto com até 12 valores diferentes (como `sim`/`não` ou nomes de planos) vão com esses valores. Os números vão só como mínimo, máximo e mediana.
 - **Arquivos muito grandes no código.** O `src/app.js` tem quase 2 mil linhas e junta telas, conversa e painel. Dividir em partes menores facilitaria a manutenção.
 - **Os testes de navegador só rodam no GitHub Actions**, porque o Playwright não está instalado no computador de desenvolvimento.
-- **O Actions precisa de atualização.** Ele usa o Node 20, que está fora de suporte, e o Playwright não tem versão fixa ([issue #3](https://github.com/MateusSantos25/Elucid/issues/3)).
 - **Formatos.** Planilhas `.xls` antigas não são aceitas: é preciso salvar como `.xlsx`.
 
 ## Tecnologias
