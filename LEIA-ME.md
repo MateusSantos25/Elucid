@@ -48,10 +48,13 @@ para gerar de novo o `elucid.html`.
 | `src/dados.js`        | Lê CSV, Excel e JSON e acerta os tipos das colunas           |
 | `src/limpeza.js`      | Tratamento de dados vazios                                   |
 | `src/analises.js`     | As 8 análises (e o catálogo que o assistente conhece)        |
+| `src/comparacao.js`   | Comparação com o arquivo de outro período                    |
 | `src/assistente.js`   | Conversa com o Gemini (direto ou pelo servidor da empresa)   |
 | `src/plano.js`        | Oportunidades, cenários e plano de ação (números sem IA, texto com IA) |
 | `src/servico.js`      | Sessão local e dados de exemplo                              |
 | `src/graficos.js`     | Gráficos em SVG (barras, ranking, linha, rosca, tabela...)   |
+| `src/comum.js`        | Peças de tela usadas pelo app e pelo painel exportado        |
+| `src/util.js`         | Números e datas no formato brasileiro                        |
 | `src/app.js`          | Telas, conversa, painel e apresentação                       |
 | `src/estilo.css`      | Visual escuro                                                |
 
