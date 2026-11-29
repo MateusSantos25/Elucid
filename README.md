@@ -75,7 +75,7 @@ A cada envio, o GitHub Actions confere se o `elucid.html` está atualizado e rod
 
 O que ainda não está bom, com franqueza:
 
-- **Erro com bases grandes.** Com mais de 120 mil linhas e uma coluna de data, o assistente falha ao montar o resumo das colunas. As análises prontas continuam funcionando. Já está mapeado para correção.
+- **Erro com bases grandes.** Com mais de 120 mil linhas e uma coluna de data, o assistente falha ao montar o resumo das colunas. As análises prontas continuam funcionando. Acompanhe na [issue #2](https://github.com/MateusSantos25/Elucid/issues/2).
 - **Tudo fica na memória do navegador.** O limite é de 150 MB por arquivo, mas bases grandes podem deixar o navegador lento ou travar, conforme a memória do computador.
 - **A chave fica no navegador.** No uso pessoal, a chave do Gemini é salva no `localStorage` (ou no `segredos.js`) e a conversa vai direto do navegador para o Google. Para uma equipe, o modo servidor da Netlify é o caminho seguro.
 - **O servidor da Netlify não foi testado de verdade.** A função foi testada só com simulações, sem um deploy real.
@@ -83,7 +83,7 @@ O que ainda não está bom, com franqueza:
 - **O resumo enviado à IA inclui alguns valores.** As linhas nunca saem do navegador, mas colunas de texto com até 12 valores diferentes (como `sim`/`não` ou nomes de planos) vão com esses valores. Os números vão só como mínimo, máximo e mediana.
 - **Arquivos muito grandes no código.** O `src/app.js` tem quase 2 mil linhas e junta telas, conversa e painel. Dividir em partes menores facilitaria a manutenção.
 - **Os testes de navegador só rodam no GitHub Actions**, porque o Playwright não está instalado no computador de desenvolvimento.
-- **O Actions precisa de atualização.** Ele usa o Node 20 (fora de suporte) e o `ubuntu-latest`, que está mudando para o Ubuntu 26, e o Playwright não tem versão fixa.
+- **O Actions precisa de atualização.** Ele usa o Node 20, que está fora de suporte, e o Playwright não tem versão fixa ([issue #3](https://github.com/MateusSantos25/Elucid/issues/3)).
 - **Formatos.** Planilhas `.xls` antigas não são aceitas: é preciso salvar como `.xlsx`.
 
 ## Tecnologias
