@@ -63,10 +63,10 @@ Pronto. Envie à equipe **o link e a senha**. A senha fica salva no navegador de
 | Variável         | Obrigatória | O que é                                                       |
 |------------------|-------------|---------------------------------------------------------------|
 | `GEMINI_API_KEY` | sim         | Chave do Gemini                                               |
-| `ELUCID_SENHA`    | sim         | Senha da equipe. Sem ela o servidor recusa tudo               |
-| `ELUCID_MODELO`   | não         | Modelo do Gemini (padrão `gemini-3.5-flash-lite`)             |
-| `ELUCID_LIMITE`   | não         | Pedidos por minuto por pessoa (padrão 30)                     |
-| `ELUCID_ORIGEM`   | não         | Só se alguém abrir o `elucid.html` fora do site: endereços liberados, separados por vírgula |
+| `ELUCID_SENHA`   | sim         | Senha da equipe. Sem ela o servidor recusa tudo               |
+| `ELUCID_MODELO`  | não         | Modelo do Gemini (padrão `gemini-3.5-flash-lite`)             |
+| `ELUCID_LIMITE`  | não         | Pedidos por minuto por pessoa (padrão 30)                     |
+| `ELUCID_ORIGEM`  | não         | Só se alguém abrir o `elucid.html` fora do site: endereços liberados, separados por vírgula |
 
 ## Segurança, em linguagem simples
 
