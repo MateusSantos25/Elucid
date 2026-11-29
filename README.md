@@ -8,9 +8,13 @@
 
 A pessoa arrasta uma planilha (Excel, CSV ou JSON), escolhe o que quer investigar (por exemplo, *por que os clientes estão cancelando*) e o Elucid mostra os números, os gráficos, os grupos de maior risco e um plano de ação. Tudo roda no navegador, em um único arquivo: não precisa instalar nada.
 
-<!-- Coloque aqui 2 ou 3 prints. Dica: a aba "Actions" do GitHub guarda as capturas de tela dos testes (artefato "capturas").
-![Tela de análise](docs/analise.png)
--->
+**[▶ Experimente agora](https://mateussantos25.github.io/Elucid/)**: abra o link e clique em "Testar com dados de exemplo". Não precisa de cadastro, e as análises funcionam sem chave do Gemini (o texto da IA no plano de ação precisa de uma).
+
+![Prévia do arquivo: a pessoa escolhe o que investigar e vê os dados vazios destacados](docs/prints/1-previa.png)
+
+![Análise: a conversa ao lado e o gráfico calculado pelo Elucid](docs/prints/2-analise.png)
+
+![Plano de ação: o texto da IA e os três cenários calculados](docs/prints/3-plano-de-acao.png)
 
 ## A origem
 

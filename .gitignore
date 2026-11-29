@@ -21,6 +21,9 @@ __pycache__/
 node_modules/
 .netlify/
 
+# Prints originais (os escolhidos, já recortados, ficam em docs/prints/)
+_imagens/
+
 # Arquivos de sistema e de editor
 Thumbs.db
 desktop.ini
