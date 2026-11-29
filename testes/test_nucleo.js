@@ -146,6 +146,18 @@ async function tabelaDe(nome, buf) { const arq = await A.dados.abrir(buf, nome);
   try { A.analises.executar(ctx, "comparar_periodos", {}); ok(false, "sem arquivo anterior"); } catch (e) { ok(/outro arquivo/.test(e.message), "comparação: pede o arquivo antes"); }
   ok(!A.analises.descricaoFerramentas(ctx).includes("comparar_periodos"), "comparação: ferramenta some sem o arquivo");
 
+  // ---- base grande com coluna de data: o resumo para o Gemini não pode estourar a pilha (issue #2)
+  const grandes = [["data", "cancelou"]];
+  for (let i = 0; i < 300000; i++) grandes.push([`2026-0${1 + (i % 9)}-1${i % 9}`, i % 3 ? "nao" : "sim"]);
+  const ctxG = A.analises.construirContexto(A.dados.construirTabela(grandes), "cancelou", "sim");
+  try {
+    const esq = A.assistente.descreverEsquema(ctxG);
+    ok(esq.includes("data, de 10/01/2026 a 18/09/2026"), "base grande: período das datas: " + esq);
+  } catch (e) { ok(false, "base grande com coluna de data: " + e.message); }
+  // coluna de data com todos os valores vazios
+  const ctxV = { df: { n: 2, nomes: ["d"], col: { d: { tipo: "data", v: Float64Array.from([NaN, NaN]) } } }, ignoradas: [], temAlvo: false };
+  try { ok(A.assistente.descreverEsquema(ctxV).includes("data, sem valores"), "data toda vazia"); } catch (e) { ok(false, "data toda vazia: " + e.message); }
+
   console.log(falhas ? `${falhas} falha(s)` : "todos os testes do motor passaram");
   process.exit(falhas ? 1 : 0);
 })();
